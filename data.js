@@ -50,16 +50,16 @@ window.PROFILE_DATA = {
     bio: {
       zh: [
         "你好！我是卢林浩，目前在东南大学攻读博士学位，师从曹鹏教授。此前于 2025 年 7 月至 2026 年 3 月在南京国家集成电路设计自动化创新中心担任研发工程师。",
-        "我的主要研究方向为电子设计自动化（EDA）物理设计与后端实现，涵盖时序驱动布局（Placement）、布线（Routing）、时钟树综合（CTS）、静态时序分析（STA）、3D IC 物理设计以及逻辑综合（Logic Synthesis）等方向。相关成果发表于 DATE、ICCAD、ICCD 等 EDA 领域国际顶级会议。欢迎通过邮件交流学术与合作。"
+        "我的主要研究方向为电子设计自动化（EDA）物理设计与后端实现，涵盖标准单元设计（Standard Cell Design）、时序驱动布局（Placement）、布线（Routing）、时钟树综合（CTS）、静态时序分析（STA）、3D IC 物理设计以及逻辑综合（Logic Synthesis）等方向。相关成果发表于 DATE、ICCAD、ICCD 等 EDA 领域国际顶级会议。欢迎通过邮件交流学术与合作。"
       ],
       en: [
         "Hello! I am Linhao Lu, currently a Ph.D. student at Southeast University, advised by Prof. Peng Cao. Previously, I worked as an R&D Engineer at the National Center of Technology Innovation for EDA (Nanjing) from Jul 2025 to Mar 2026.",
-        "My research focuses on Electronic Design Automation (EDA) physical design and implementation, including timing-driven placement, routing, clock tree synthesis (CTS), static timing analysis (STA), 3D IC, and logic synthesis. My work has been published in premier EDA conferences including DATE, ICCAD, and ICCD. Feel free to reach out via email for academic discussions or collaborations."
+        "My research focuses on Electronic Design Automation (EDA) physical design and implementation, including standard cell design, timing-driven placement, routing, clock tree synthesis (CTS), static timing analysis (STA), 3D IC, and logic synthesis. My work has been published in premier EDA conferences including DATE, ICCAD, and ICCD. Feel free to reach out via email for academic discussions or collaborations."
       ]
     },
     researchInterests: {
-      zh: ["EDA 物理设计", "布局 (Placement)", "布线 (Routing)", "时钟树综合 (CTS)", "静态时序分析 (STA)", "3D IC", "逻辑综合"],
-      en: ["EDA Physical Design", "Placement", "Routing", "Clock Tree Synthesis (CTS)", "Static Timing Analysis (STA)", "3D IC", "Logic Synthesis"]
+      zh: ["EDA 物理设计", "标准单元设计", "布局 (Placement)", "布线 (Routing)", "时钟树综合 (CTS)", "静态时序分析 (STA)", "3D IC", "逻辑综合"],
+      en: ["EDA Physical Design", "Standard Cell Design", "Placement", "Routing", "Clock Tree Synthesis (CTS)", "Static Timing Analysis (STA)", "3D IC", "Logic Synthesis"]
     },
     links: [
       { label: "ORCID", url: "https://orcid.org/0009-0005-8235-173X", icon: "orcid" },
