@@ -927,65 +927,13 @@ a:hover {
   }
 }
 
-/* Print / Export to PDF CV style */
+/* Print / Export to PDF: hide web UI and display only the LaTeX-style #cv-print-sheet */
 @media print {
   .site-header,
   .placeholder-banner,
-  .cv-actions,
-  .pub-filters,
-  .pub-links,
-  .bibtex-box,
+  .page-container,
+  .site-footer,
   .toast {
     display: none !important;
-  }
-
-  body {
-    background: #ffffff;
-    color: #111111;
-    font-size: 10.5pt;
-    line-height: 1.45;
-  }
-
-  .page-container {
-    display: block;
-    max-width: 100%;
-    padding: 0;
-  }
-
-  .profile-card,
-  .section-card,
-  .pub-card {
-    border: none;
-    box-shadow: none;
-    background: transparent;
-    padding: 0;
-    margin-bottom: 1rem;
-  }
-
-  .profile-card {
-    text-align: left;
-    border-bottom: 1.5px solid #222222;
-    padding-bottom: 0.85rem;
-    margin-bottom: 1.2rem;
-  }
-
-  .avatar-wrap {
-    display: none;
-  }
-
-  .profile-meta-list {
-    border-top: none;
-    padding-top: 0.4rem;
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 0.4rem 1.2rem;
-  }
-
-  .section-card {
-    break-inside: avoid;
-  }
-
-  .pub-card {
-    margin-bottom: 0.75rem;
   }
 }

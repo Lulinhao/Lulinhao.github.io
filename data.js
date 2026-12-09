@@ -9,6 +9,11 @@ window.PROFILE_DATA = {
       zh: "卢林浩 · 个人学术主页",
       en: "Linhao Lu · Academic Homepage"
     },
+    homepageUrl: "https://lulinhao.github.io",
+    cvAutoPdf: {
+      zh: "./assets/CV_Linhao_Lu_zh.pdf",
+      en: "./assets/CV_Linhao_Lu_en.pdf"
+    },
     lastUpdated: "2026-12",
     showDraftBanner: false
   },

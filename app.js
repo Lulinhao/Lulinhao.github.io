@@ -11,9 +11,9 @@
       navWork: "工作经历",
       navHonors: "荣誉奖项",
       navMore: "专业技能",
-      btnCv: "下载简历",
-      btnPrint: "打印 / PDF",
       btnExportCv: "导出简历 PDF",
+      btnPreviewCv: "简历预览",
+      exportingPdf: "正在下载最新简历 PDF...",
       secNews: "最新动态",
       secEducation: "教育经历",
       secPublications: "发表论文与专利",
@@ -50,9 +50,9 @@
       navWork: "Work",
       navHonors: "Honors",
       navMore: "Skills",
-      btnCv: "Download CV",
-      btnPrint: "Print / PDF",
       btnExportCv: "Export CV (PDF)",
+      btnPreviewCv: "Preview CV",
+      exportingPdf: "Downloading latest CV PDF...",
       secNews: "News",
       secEducation: "Education",
       secPublications: "Publications & Patents",
@@ -164,21 +164,9 @@
     avatarEl.src = p.avatar;
     avatarEl.alt = p.name[currentLang];
 
-    const cvBtn = document.getElementById("cv-download-btn");
-    const printBtn = document.getElementById("print-cv-btn");
-    if (p.cvUrl) {
-      cvBtn.classList.remove("hidden");
-      cvBtn.href = p.cvUrl;
-      cvBtn.setAttribute("target", "_blank");
-      cvBtn.setAttribute("rel", "noopener noreferrer");
-      printBtn.className = "btn-secondary";
-      printBtn.textContent = t("btnPrint");
-    } else {
-      cvBtn.classList.add("hidden");
-      cvBtn.href = "#";
-      cvBtn.removeAttribute("target");
-      printBtn.className = "btn-primary";
-      printBtn.textContent = t("btnExportCv");
+    const previewBtn = document.getElementById("preview-cv-btn");
+    if (previewBtn) {
+      previewBtn.href = `./cv.html?lang=${encodeURIComponent(currentLang)}`;
     }
 
     const linksEl = document.getElementById("profile-links");
@@ -494,6 +482,9 @@
     renderTimelineList("research-list", data.researchExperience, "emptyResearch");
     renderTimelineList("work-list", data.workExperience, "emptyWork");
     renderHonorsAndMore();
+    if (typeof window.renderCVSheet === "function") {
+      window.renderCVSheet(document.getElementById("cv-print-sheet"), data, currentLang);
+    }
   }
 
   // Event bindings
@@ -522,17 +513,30 @@
     document.getElementById("placeholder-banner").classList.add("hidden");
   });
 
-  document.getElementById("print-cv-btn").addEventListener("click", () => {
-    window.print();
-  });
-
-  document.getElementById("cv-download-btn").addEventListener("click", (e) => {
-    if (!data.profile.cvUrl) {
-      e.preventDefault();
-      showToast(t("noCvPdf"));
-      setTimeout(() => window.print(), 350);
-    }
-  });
+  const exportCvBtn = document.getElementById("export-cv-btn");
+  if (exportCvBtn) {
+    exportCvBtn.addEventListener("click", async () => {
+      const pdfUrl = data.profile.cvUrl || data.meta?.cvAutoPdf?.[currentLang];
+      if (pdfUrl && window.location.protocol !== "file:") {
+        try {
+          const res = await fetch(pdfUrl, { method: "HEAD", cache: "no-cache" });
+          if (res.ok) {
+            showToast(t("exportingPdf"));
+            const link = document.createElement("a");
+            link.href = `${pdfUrl}?t=${Date.now()}`;
+            link.download = currentLang === "en" ? "CV_Linhao_Lu_EN.pdf" : "CV_Linhao_Lu_ZH.pdf";
+            document.body.appendChild(link);
+            link.click();
+            link.remove();
+            return;
+          }
+        } catch {
+          // Fallback to real-time browser print of the identical LaTeX-style #cv-print-sheet
+        }
+      }
+      window.print();
+    });
+  }
 
   document.getElementById("pub-filters").addEventListener("click", (e) => {
     const btn = e.target.closest(".filter-btn");

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>卢林浩 · 个人简历 (CV)</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4e89'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23fff' font-family='Georgia,serif' font-size='30' font-weight='700'%3EL%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./cv.css?v=20261209e" />
+  <style>
+    body {
+      margin: 0;
+      background: #e9ecf1;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+    }
+
+    .cv-toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid #d8dee8;
+      padding: 0.65rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+
+    .cv-toolbar-left,
+    .cv-toolbar-right {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .cv-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.42rem 0.85rem;
+      border-radius: 7px;
+      border: 1px solid #cdd5e1;
+      background: #ffffff;
+      color: #1c2430;
+      font-size: 0.86rem;
+      font-weight: 500;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .cv-btn:hover {
+      border-color: #1d4e89;
+      color: #1d4e89;
+    }
+
+    .cv-btn-primary {
+      background: #1d4e89;
+      border-color: #1d4e89;
+      color: #ffffff;
+    }
+
+    .cv-btn-primary:hover {
+      background: #153a66;
+      border-color: #153a66;
+      color: #ffffff;
+    }
+
+    .cv-desk {
+      padding: 1.75rem 1rem 3rem;
+    }
+
+    .cv-desk .cv-sheet {
+      box-shadow: 0 10px 34px rgba(15, 23, 42, 0.14);
+      border-radius: 3px;
+    }
+
+    body.export-mode {
+      background: #ffffff;
+    }
+
+    body.export-mode .cv-toolbar {
+      display: none !important;
+    }
+
+    body.export-mode .cv-desk {
+      padding: 0 !important;
+    }
+
+    body.export-mode .cv-desk .cv-sheet {
+      box-shadow: none !important;
+      border-radius: 0 !important;
+    }
+
+    @media print {
+      .cv-toolbar {
+        display: none !important;
+      }
+
+      .cv-desk {
+        padding: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="cv-toolbar" id="cv-toolbar">
+    <div class="cv-toolbar-left">
+      <a href="./index.html" class="cv-btn" id="back-btn">← 返回主页</a>
+    </div>
+    <div class="cv-toolbar-right">
+      <button type="button" class="cv-btn" id="cv-lang-btn">EN</button>
+      <button type="button" class="cv-btn cv-btn-primary" id="cv-print-btn">打印 / 导出 PDF</button>
+    </div>
+  </div>
+
+  <main class="cv-desk" id="cv-root"></main>
+
+  <script src="./data.js?v=20261209e"></script>
+  <script src="./cv-renderer.js?v=20261209e"></script>
+  <script>
+    (() => {
+      const params = new URLSearchParams(window.location.search);
+      const isExport = params.get("export") === "1";
+      if (isExport) {
+        document.body.classList.add("export-mode");
+      }
+
+      let lang = params.get("lang") || localStorage.getItem("homepage_lang") || (window.PROFILE_DATA?.meta?.defaultLang || "zh");
+      if (lang !== "zh" && lang !== "en") lang = "zh";
+
+      function updateView() {
+        document.documentElement.lang = lang === "zh" ? "zh-CN" : "en";
+        document.title = lang === "zh" ? "卢林浩 · 个人简历" : "Linhao Lu · Curriculum Vitae";
+        document.getElementById("back-btn").textContent = lang === "zh" ? "← 返回主页" : "← Back to Homepage";
+        document.getElementById("cv-lang-btn").textContent = lang === "zh" ? "EN" : "中文";
+        document.getElementById("cv-print-btn").textContent = lang === "zh" ? "打印 / 导出 PDF" : "Print / Save PDF";
+        window.renderCVSheet(document.getElementById("cv-root"), window.PROFILE_DATA, lang);
+      }
+
+      document.getElementById("cv-lang-btn").addEventListener("click", () => {
+        lang = lang === "zh" ? "en" : "zh";
+        localStorage.setItem("homepage_lang", lang);
+        updateView();
+      });
+
+      document.getElementById("cv-print-btn").addEventListener("click", () => {
+        window.print();
+      });
+
+      updateView();
+    })();
+  </script>
+</body>
+</html>

@@ -6,7 +6,8 @@
   <title>卢林浩 · 个人学术主页</title>
   <meta name="description" content="卢林浩（东南大学博士研究生）个人学术主页：EDA物理设计、布局、布线、CTS、STA、3D IC、逻辑综合。" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4e89'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23fff' font-family='Georgia,serif' font-size='30' font-weight='700'%3EL%3C/text%3E%3C/svg%3E" />
-  <link rel="stylesheet" href="./styles.css?v=20261209" />
+  <link rel="stylesheet" href="./styles.css?v=20261209e" />
+  <link rel="stylesheet" href="./cv.css?v=20261209e" />
 </head>
 <body>
   <header class="site-header">
@@ -50,8 +51,8 @@
         <p class="profile-location" id="profile-location"></p>
 
         <div class="cv-actions">
-          <a href="#" class="btn-primary" id="cv-download-btn" data-i18n="btnCv">下载简历</a>
-          <button type="button" class="btn-secondary" id="print-cv-btn" data-i18n="btnPrint">打印 / PDF</button>
+          <button type="button" class="btn-primary" id="export-cv-btn" data-i18n="btnExportCv">导出简历 PDF</button>
+          <a href="./cv.html" class="btn-secondary" id="preview-cv-btn" data-i18n="btnPreviewCv">简历预览</a>
         </div>
 
         <ul class="profile-meta-list" id="profile-links"></ul>
@@ -137,7 +138,10 @@
 
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="./data.js?v=20261209b"></script>
-  <script src="./app.js?v=20261209c"></script>
+  <div id="cv-print-sheet" class="cv-print-only" aria-hidden="true"></div>
+
+  <script src="./data.js?v=20261209e"></script>
+  <script src="./cv-renderer.js?v=20261209e"></script>
+  <script src="./app.js?v=20261209e"></script>
 </body>
 </html>
