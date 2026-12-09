@@ -119,8 +119,8 @@ window.PROFILE_DATA = {
         en: "Southwest University of Science and Technology"
       },
       details: {
-        zh: "导师：陆经纬、俞文心 ｜ 曾任智能穿戴硬件实验室负责人、学校创新中心智能写作平台负责人",
-        en: "Advisors: Jingwei Lu, Wenxin Yu | Former Lead of Smart Wearable Hardware Lab & Intelligent Writing Platform (University Innovation Center)"
+        zh: "导师：陆经纬、俞文心 ｜ 泛在智能与EDA实验室",
+        en: "Advisors: Jingwei Lu, Wenxin Yu | Ubiquitous Intelligence and EDA Lab"
       }
     },
     {
@@ -135,8 +135,8 @@ window.PROFILE_DATA = {
         en: "Chengdu Neusoft University"
       },
       details: {
-        zh: "导师：曾昶畅",
-        en: "Advisor: Changchang Zeng"
+        zh: "导师：曾昶畅 ｜ 曾任智能穿戴硬件实验室负责人、学校创新中心智能写作平台负责人",
+        en: "Advisor: Changchang Zeng | Former Lead of Smart Wearable Hardware Lab & Intelligent Writing Platform (University Innovation Center)"
       }
     }
   ],
