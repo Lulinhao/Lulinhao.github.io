@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>卢林浩 · 个人学术主页</title>
+  <meta name="description" content="卢林浩（东南大学博士研究生）个人学术主页：EDA物理设计、布局、布线、CTS、STA、3D IC、逻辑综合。" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%231d4e89'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' fill='%23fff' font-family='Georgia,serif' font-size='30' font-weight='700'%3EL%3C/text%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css?v=20261209" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a href="#about" class="brand" id="nav-brand">卢林浩</a>
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="nav-links">
+          <li><a href="#about" data-i18n="navAbout">简介</a></li>
+          <li><a href="#education" data-i18n="navEducation">教育经历</a></li>
+          <li><a href="#publications" data-i18n="navPublications">学术成果</a></li>
+          <li><a href="#research" data-i18n="navResearch">科研经历</a></li>
+          <li><a href="#work" data-i18n="navWork">工作经历</a></li>
+          <li><a href="#honors" data-i18n="navHonors">荣誉奖项</a></li>
+          <li><a href="#more" data-i18n="navMore">专业技能</a></li>
+        </ul>
+      </nav>
+      <div class="header-actions">
+        <button type="button" class="icon-btn" id="lang-toggle" aria-label="Switch Language">EN</button>
+        <button type="button" class="icon-btn" id="theme-toggle" aria-label="Toggle Theme">☾</button>
+        <button type="button" class="icon-btn menu-toggle" id="menu-toggle" aria-label="Menu">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="placeholder-banner hidden" id="placeholder-banner">
+    <div class="placeholder-banner-inner">
+      <span id="placeholder-banner-text"></span>
+      <button type="button" id="close-banner" aria-label="Dismiss">&times;</button>
+    </div>
+  </div>
+
+  <main class="page-container">
+    <aside class="sidebar">
+      <div class="profile-card">
+        <div class="avatar-wrap">
+          <img id="profile-avatar" src="./assets/avatar.jpg" alt="卢林浩" />
+        </div>
+        <h1 class="profile-name" id="profile-name"></h1>
+        <p class="profile-role" id="profile-role"></p>
+        <p class="profile-affiliation" id="profile-affiliation"></p>
+        <p class="profile-location" id="profile-location"></p>
+
+        <div class="cv-actions">
+          <a href="#" class="btn-primary" id="cv-download-btn" data-i18n="btnCv">下载简历</a>
+          <button type="button" class="btn-secondary" id="print-cv-btn" data-i18n="btnPrint">打印 / PDF</button>
+        </div>
+
+        <ul class="profile-meta-list" id="profile-links"></ul>
+      </div>
+    </aside>
+
+    <div class="content">
+      <section id="about" class="section-card">
+        <div class="bio-text" id="bio-text"></div>
+        <div class="interests-wrap" id="interests-wrap"></div>
+      </section>
+
+      <section id="news" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title" data-i18n="secNews">最新动态</h2>
+        </div>
+        <ul class="news-list" id="news-list"></ul>
+      </section>
+
+      <section id="education" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title" data-i18n="secEducation">教育经历</h2>
+        </div>
+        <div class="timeline" id="education-list"></div>
+      </section>
+
+      <section id="publications" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title" data-i18n="secPublications">发表论文与专利</h2>
+          <div class="pub-filters" id="pub-filters" role="group" aria-label="Filter publications"></div>
+        </div>
+        <p class="pub-legend" id="pub-legend"></p>
+        <div class="pub-list" id="pub-list"></div>
+        <div class="patents-block hidden" id="patents-block">
+          <h3 class="sub-heading patents-heading" data-i18n="subPatents">发明专利</h3>
+          <div class="patent-list" id="patent-list"></div>
+        </div>
+      </section>
+
+      <section id="research" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title" data-i18n="secResearch">科研经历</h2>
+        </div>
+        <div class="timeline" id="research-list"></div>
+      </section>
+
+      <section id="work" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title" data-i18n="secWork">工作经历</h2>
+        </div>
+        <div class="timeline" id="work-list"></div>
+      </section>
+
+      <section id="honors" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title" data-i18n="secHonors">荣誉与奖项</h2>
+        </div>
+        <ul class="simple-list" id="honors-list"></ul>
+      </section>
+
+      <section id="more" class="section-card">
+        <div class="section-header">
+          <h2 class="section-title" id="more-section-title" data-i18n="secMore">专业技能</h2>
+        </div>
+        <div class="two-col-grid" id="more-grid">
+          <div id="service-col">
+            <h3 class="sub-heading" data-i18n="subService">学术服务</h3>
+            <ul class="bullet-list" id="service-list"></ul>
+          </div>
+          <div id="skills-col">
+            <h3 class="sub-heading" data-i18n="subSkills">专业技能</h3>
+            <ul class="bullet-list" id="skills-list"></ul>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <span id="footer-copy"></span>
+    <span id="footer-updated"></span>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./data.js?v=20261209b"></script>
+  <script src="./app.js?v=20261209c"></script>
+</body>
+</html>
