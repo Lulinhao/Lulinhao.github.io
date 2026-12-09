@@ -447,6 +447,7 @@ a:hover {
   font-size: 0.82rem;
   color: var(--accent);
   font-weight: 600;
+  white-space: nowrap;
 }
 
 /* Timeline (Education & Experience) */
@@ -790,8 +791,9 @@ a:hover {
 
 .honor-item {
   display: grid;
-  grid-template-columns: 58px minmax(0, 1fr);
-  gap: 0.8rem;
+  grid-template-columns: 96px minmax(0, 1fr);
+  align-items: baseline;
+  gap: 0.9rem;
   font-size: 0.94rem;
 }
 
@@ -800,6 +802,7 @@ a:hover {
   font-weight: 600;
   font-size: 0.84rem;
   color: var(--accent);
+  white-space: nowrap;
 }
 
 .two-col-grid {
